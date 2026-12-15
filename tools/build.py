@@ -2,13 +2,17 @@
 """Generate the 111 pages, the shared partials and the audit files.
 
 The tree, menu and form configuration are read from js/data.js (the single
-source for URLs). Editorial H1/lede are read from tools/editorial.json.
+source for URLs). Shared editorial metadata comes from tools/editorial.json;
+page-specific P1 content is read from js/content/*.js and rendered into static HTML.
 """
 from __future__ import annotations
 
 import html
 import json
 import re
+import shutil
+import subprocess
+import unicodedata
 from pathlib import Path
 from typing import Iterable
 from html.parser import HTMLParser
@@ -17,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT
 DATA_JS = ROOT / "js" / "data.js"
 EDITORIAL = ROOT / "tools" / "editorial.json"
+CONTENT_DIR = ROOT / "js" / "content"
 
 
 def load_data() -> dict:
@@ -36,6 +41,166 @@ PAGES = DATA["pages"]
 BY_ID = {p["id"]: p for p in PAGES}
 BY_URL = {p["url"]: p for p in PAGES}
 EDIT = load_editorial()
+
+CONTENT_NODE_LOADER = r"""
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const context = { window: {} };
+const records = [];
+for (const filename of process.argv.slice(1)) {
+  const before = Object.keys(context.window.ASSURANCE_CONTENT || {}).length;
+  vm.runInNewContext(fs.readFileSync(filename, "utf8"), context, { filename });
+  const entries = Object.entries(context.window.ASSURANCE_CONTENT || {});
+  if (entries.length !== before + 1) {
+    throw new Error(`Each content file must register exactly one page: ${filename}`);
+  }
+  const [id, content] = entries[entries.length - 1];
+  records.push({ filename: path.basename(filename, ".js"), id, content });
+}
+process.stdout.write(JSON.stringify(records));
+"""
+
+
+def load_page_content() -> dict[str, dict]:
+    files = sorted(CONTENT_DIR.glob("*.js"))
+    if not files:
+        return {}
+    node = shutil.which("node")
+    if not node:
+        raise SystemExit("Node.js est requis pour lire les contenus de js/content/*.js")
+    result = subprocess.run(
+        [node, "-e", CONTENT_NODE_LOADER, *[str(path) for path in files]],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode:
+        detail = result.stderr.strip() or "contenu JavaScript invalide"
+        raise SystemExit(f"Chargement des contenus éditoriaux impossible : {detail}")
+    try:
+        records = json.loads(result.stdout)
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"Sortie du chargeur de contenu invalide : {error}") from error
+    content_by_id = {}
+    for record in records:
+        content = record.get("content")
+        page_id = record.get("id")
+        if not isinstance(content, dict) or not isinstance(page_id, str):
+            raise SystemExit(f"Contenu éditorial invalide dans {record.get('filename', 'fichier inconnu')}")
+        if record.get("filename") != content.get("slug"):
+            raise SystemExit(f"Le nom du fichier et le slug diffèrent pour {page_id}")
+        if page_id in content_by_id:
+            raise SystemExit(f"Contenu éditorial dupliqué pour {page_id}")
+        content_by_id[page_id] = content
+    return content_by_id
+
+
+CONTENT_BY_ID = load_page_content()
+
+WORD_RE = re.compile(r"[^\W_]+(?:[’'-][^\W_]+)*", re.UNICODE)
+CONTENT_META_KEYS = {"pageId", "slug", "route", "url"}
+OFFICIAL_SOURCE_PREFIXES = (
+    "https://www.economie.gouv.fr/",
+    "https://entreprendre.service-public.gouv.fr/",
+    "https://www.service-public.gouv.fr/",
+    "https://www.legifrance.gouv.fr/",
+)
+
+
+def _editorial_values(value: object, key: str = "") -> list[str]:
+    if isinstance(value, str):
+        return [] if key in CONTENT_META_KEYS else [value]
+    if isinstance(value, list):
+        return [item for child in value for item in _editorial_values(child)]
+    if isinstance(value, dict):
+        return [item for child_key, child in value.items() for item in _editorial_values(child, child_key)]
+    return []
+
+
+def editorial_word_count(content: dict) -> int:
+    return len(WORD_RE.findall(" ".join(_editorial_values(content))))
+
+
+def validate_page_content() -> None:
+    errors = []
+    seen_paragraphs: dict[str, str] = {}
+    required = {"h1", "accroche", "introduction", "risques", "comparaison", "obligations", "casPratique", "faq", "liensInternes"}
+    for page_id, content in CONTENT_BY_ID.items():
+        page = BY_ID.get(page_id)
+        if not page:
+            errors.append(f"Page éditoriale inconnue : {page_id}")
+            continue
+        if content.get("pageId") != page_id or content.get("route") != page["url"]:
+            errors.append(f"Identifiant ou URL éditoriale incohérent : {page_id}")
+        missing = required - content.keys()
+        if missing:
+            errors.append(f"Sections manquantes pour {page_id} : {', '.join(sorted(missing))}")
+            continue
+        if not all(isinstance(content.get(key), str) and content[key].strip() for key in ("h1", "accroche")):
+            errors.append(f"H1 ou accroche vide : {page_id}")
+        if not isinstance(content["introduction"], list) or not content["introduction"]:
+            errors.append(f"Introduction absente : {page_id}")
+            continue
+        risks = content["risques"]
+        faq = content["faq"]
+        links = content["liensInternes"]
+        comparison = content["comparaison"]
+        obligations = content["obligations"]
+        example = content["casPratique"]
+        if not isinstance(risks, list) or not 3 <= len(risks) <= 5:
+            errors.append(f"Nombre de risques invalide : {page_id}")
+        if not isinstance(faq, list) or not 4 <= len(faq) <= 6:
+            errors.append(f"Nombre de FAQ invalide : {page_id}")
+        if not isinstance(links, list) or not 3 <= len(links) <= 5:
+            errors.append(f"Nombre de liens internes invalide : {page_id}")
+        else:
+            for link in links:
+                if not isinstance(link, dict) or link.get("url") not in BY_URL:
+                    errors.append(f"Lien interne hors colonne E : {page_id} -> {link.get('url') if isinstance(link, dict) else link}")
+        if not isinstance(comparison, dict) or len(comparison.get("colonnes", [])) != 3 or not comparison.get("lignes"):
+            errors.append(f"Tableau comparatif invalide : {page_id}")
+        if not isinstance(obligations, dict) or not obligations.get("obligatoire") or not obligations.get("recommande"):
+            errors.append(f"Bloc obligatoire/recommandé incomplet : {page_id}")
+        else:
+            sources = obligations.get("sources", [])
+            if not sources or not any(
+                isinstance(source, dict) and any(source.get("url", "").startswith(prefix) for prefix in OFFICIAL_SOURCE_PREFIXES)
+                for source in sources
+            ):
+                errors.append(f"Source officielle absente : {page_id}")
+        if not isinstance(example, dict) or example.get("etiquette") != "Exemple illustratif" or not example.get("texte"):
+            errors.append(f"Exemple illustratif incomplet : {page_id}")
+        words = editorial_word_count(content)
+        if not 600 <= words <= 900:
+            errors.append(f"Volume hors limites pour {page_id} : {words} mots (attendu : 600–900)")
+
+        paragraphs = []
+        paragraphs.extend(content["introduction"])
+        if isinstance(risks, list):
+            paragraphs.extend(item.get("detail", "") for item in risks if isinstance(item, dict))
+        if isinstance(comparison, dict):
+            paragraphs.extend([comparison.get("introduction", ""), comparison.get("note", "")])
+        if isinstance(obligations, dict):
+            paragraphs.extend([obligations.get("obligatoire", ""), obligations.get("recommande", "")])
+        if isinstance(example, dict):
+            paragraphs.append(example.get("texte", ""))
+        if isinstance(faq, list):
+            paragraphs.extend(item.get("reponse", "") for item in faq if isinstance(item, dict))
+        for paragraph in paragraphs:
+            normalized = unicodedata.normalize("NFC", re.sub(r"\s+", " ", paragraph)).strip().casefold()
+            if not normalized:
+                continue
+            if normalized in seen_paragraphs:
+                errors.append(f"Paragraphe partagé entre {seen_paragraphs[normalized]} et {page_id}")
+            else:
+                seen_paragraphs[normalized] = page_id
+    if errors:
+        raise SystemExit("Validation des contenus éditoriaux échouée :\n - " + "\n - ".join(errors))
+
+
+validate_page_content()
 
 
 def esc(value: object) -> str:
@@ -98,7 +263,9 @@ def h1_html(text: str) -> str:
         # Safety net: highlight the first meaningful phrase.
         words = text.split()
         if len(words) > 3:
-            out = [esc(" ".join(words[:2])), hl(" ".join(words[2:4])), esc(" ".join(words[4:]))]
+            out = [esc(" ".join(words[:2]) + " "), hl(" ".join(words[2:4]))]
+            if len(words) > 4:
+                out.append(esc(" " + " ".join(words[4:])))
         else:
             out = [hl(text)]
     return "".join(out)
@@ -313,14 +480,17 @@ def hero(page: dict) -> str:
         "service": "Aide",
         "information": "Informations",
     }.get(page["kind"], page["l1"])
-    show_args = page["kind"] in ("accueil", "rubrique", "univers", "categorie", "offre", "lp", "secteur", "metier", "profil", "intention", "conversion")
+    page_content = CONTENT_BY_ID.get(page["id"], {})
+    custom_h1 = page_content.get("h1") or EDIT[page["id"]]["h1"]
+    custom_lede = page_content.get("accroche") or EDIT[page["id"]]["lede"]
+    show_args = not page_content and page["kind"] in ("accueil", "rubrique", "univers", "categorie", "offre", "lp", "secteur", "metier", "profil", "intention", "conversion")
     aside = f'<div class="hero__form-wrap">{form}</div>' if form else ""
     return (
         f'<section class="{cls}" aria-labelledby="page-title">'
         f'<div class="wrap hero__grid"><div class="hero__copy">'
         f'<p class="hero__eyebrow">{esc(kicker)}</p>'
-        f'<h1 id="page-title">{h1_html(EDIT[page["id"]]["h1"])}</h1>'
-        f'<p class="hero__lede">{esc(EDIT[page["id"]]["lede"])}</p>'
+        f'<h1 id="page-title">{h1_html(custom_h1)}</h1>'
+        f'<p class="hero__lede">{esc(custom_lede)}</p>'
         f'{arguments() if show_args else ""}'
         f'</div>{aside}</div></section>'
     )
@@ -816,8 +986,61 @@ def diagnostic_body(page: dict) -> str:
     return section(1, "Qualification progressive", "Un diagnostic en quatre étapes", diagnostic_form(page))
 
 
+def editorial_content_body(page: dict, content: dict) -> str:
+    introduction = "".join(f'<p class="section-intro">{esc(paragraph)}</p>' for paragraph in content["introduction"])
+    body = section(1, "Repères de départ", "Comprendre la situation", introduction)
+
+    risk_items = [(item["titre"], item["detail"]) for item in content["risques"]]
+    body += section(2, "Risques concrets", "Situations à examiner", checklist(risk_items), "section--tint")
+
+    comparison = content["comparaison"]
+    comparison_rows = [
+        f'<th scope="row">{esc(item["garantie"])}</th><td>{esc(item["situation"])}</td><td>{esc(item["comparaison"])}</td>'
+        for item in comparison["lignes"]
+    ]
+    comparison_html = f'<p class="section-intro">{esc(comparison["introduction"])}</p>'
+    comparison_html += table(comparison["colonnes"], comparison_rows)
+    if comparison.get("note"):
+        comparison_html += f'<p class="section-intro">{esc(comparison["note"])}</p>'
+    body += section(3, "Cahier de comparaison", comparison["titre"], comparison_html)
+
+    obligations = content["obligations"]
+    obligation_rows = [
+        ("Obligatoire", obligations["obligatoire"]),
+        ("À évaluer / recommandé", obligations["recommande"]),
+    ]
+    sources_html = "".join(
+        f'<li>{external_link(source["url"], source["label"])}</li>'
+        for source in obligations["sources"]
+    )
+    sources_html = f'<ul class="editorial-sources" aria-label="Sources officielles">{sources_html}</ul>'
+    body += section(4, "Cadre réglementaire", obligations["titre"], deflist(obligation_rows) + sources_html, "section--tint")
+
+    example = content["casPratique"]
+    example_html = (
+        f'<aside class="note editorial-case"><span class="note__label">{esc(example["etiquette"])}</span>'
+        f'<h3>{esc(example["titre"])}</h3><p>{esc(example["texte"])}</p></aside>'
+    )
+    body += section(5, "Mise en situation", "Cas pratique", example_html)
+
+    faq_html = "".join(
+        f'<article class="editorial-faq__item"><h3>{esc(item["question"])}</h3><p>{esc(item["reponse"])}</p></article>'
+        for item in content["faq"]
+    )
+    body += section(6, "Réponses utiles", "Questions fréquentes", f'<div class="editorial-faq">{faq_html}</div>', "section--tint")
+
+    link_items = [
+        {"title": item["label"], "url": BY_URL[item["url"]]["url"]}
+        for item in content["liensInternes"]
+    ]
+    body += section(7, "Maillage utile", "Pour approfondir", index_list(link_items))
+    return body
+
+
 def generic_content(page: dict) -> str:
     kind = page["kind"]
+    if page["id"] in CONTENT_BY_ID:
+        return editorial_content_body(page, CONTENT_BY_ID[page["id"]])
     if page["id"] == "accueil":
         return home_body(page)
     if page["id"] == "contact-diagnostic-assurances":
@@ -861,7 +1084,8 @@ def page_path(page: dict) -> Path:
 
 def seo_description(page: dict) -> str:
     data = EDIT[page["id"]]
-    desc = data.get("description") or data["lede"]
+    page_content = CONTENT_BY_ID.get(page["id"], {})
+    desc = page_content.get("accroche") or data.get("description") or data["lede"]
     return re.sub(r"\s+", " ", desc).strip()[:160]
 
 
