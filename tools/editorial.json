@@ -1,0 +1,779 @@
+{
+  "accueil": {
+    "h1": "L'assurance pro se décide sur {{m:le périmètre}}, pas sur le catalogue le plus large.",
+    "lede": "Décrivez votre activité, vos locaux et votre besoin : le site organise les bonnes questions avant qu'une demande ne soit transmise.",
+    "title": "Assurances professionnelles : un parcours clair pour qualifier le besoin",
+    "description": "Décrivez votre activité, vos locaux et votre besoin : le site organise les bonnes questions avant qu'une demande ne soit transmise.",
+    "objective": "Comparateur Pro : acquisition SEA/SEO, entrées par assurance, métier, entreprise et besoin ; mise en relation avec les assureurs partenaires. Raccourcis et diagnostic de besoins."
+  },
+  "assurances": {
+    "h1": "Choisir une assurance pro, {{m:c'est d'abord poser un besoin}}.",
+    "lede": "Un même inventaire pour retrouver la garantie adaptée : activité, locaux, véhicules, salariés ou projet en cours.",
+    "title": "Assurances à comparer : retrouver la bonne page — Comparateur Pro",
+    "description": "Un même inventaire pour retrouver la garantie adaptée : activité, locaux, véhicules, salariés ou projet en cours.",
+    "objective": "Catégories d’assurances à comparer ; orientation vers les LP de génération de demandes et les assureurs partenaires."
+  },
+  "assurances-activite-professionnelle": {
+    "h1": "Couvrir l'activité : {{m:les personnes}}, les lieux, les opérations.",
+    "lede": "Une entreprise ne se résume pas à un secteur : les personnes, les lieux et les opérations donnent leur forme aux garanties.",
+    "title": "Assurances de l’activité professionnelle — Comparateur Pro",
+    "description": "Une entreprise ne se résume pas à un secteur : les personnes, les lieux et les opérations donnent leur forme aux garanties.",
+    "objective": "Orienter les entreprises vers les assurances de leurs responsabilités, biens, véhicules, projets et risques professionnels."
+  },
+  "assurances-rc-pro": {
+    "h1": "RC pro : {{m:décrivez le risque}} avant de comparer les garanties.",
+    "lede": "La RC pro ne se résume pas à une case à cocher : la demande gagne à nommer l'activité et le risque principal.",
+    "title": "Responsabilité civile professionnelle — Comparateur Pro",
+    "description": "La RC pro ne se résume pas à une case à cocher : la demande gagne à nommer l'activité et le risque principal.",
+    "objective": "RC pro, exploitation et dommages aux tiers"
+  },
+  "assurances-rc-pro-rc-exploitation": {
+    "h1": "RC exploitation : {{m:ce qui est fait}} dans l'entreprise compte.",
+    "lede": "RC exploitation : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "RC exploitation — Comparateur Pro",
+    "description": "RC exploitation : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-rc-pro-rc-dirigeants": {
+    "h1": "RC des dirigeants : {{m:le rôle de dirigeant}} change la demande.",
+    "lede": "RC des dirigeants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "RC des dirigeants — Comparateur Pro",
+    "description": "RC des dirigeants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-rc-pro-rc-medicale": {
+    "h1": "RC médicale : {{m:la responsabilité du praticien}} se décrit autrement.",
+    "lede": "Responsabilité civile médicale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Responsabilité civile médicale — Comparateur Pro",
+    "description": "Responsabilité civile médicale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-multirisque-pro": {
+    "h1": "Multirisque pro : {{m:local, matériel, activité}} — trois angles à décrire.",
+    "lede": "Un multirisque pro peut rassembler plusieurs besoins ; le décrire séparément aide à les faire comprendre.",
+    "title": "Multirisque professionnelle — Comparateur Pro",
+    "description": "Un multirisque pro peut rassembler plusieurs besoins ; le décrire séparément aide à les faire comprendre.",
+    "objective": "Couverture globale de l’activité : responsabilité civile, biens, équipements, pertes d’exploitation selon les offres ; lien vers l’assurance des locaux pour un besoin ciblé."
+  },
+  "assurances-multirisque-pro-perte-exploitation": {
+    "h1": "Perte d'exploitation : {{m:l'arrêt d'activité}} fait partie de l'analyse.",
+    "lede": "Perte d’exploitation : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Perte d’exploitation — Comparateur Pro",
+    "description": "Perte d’exploitation : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-multirisque-pro-materiel-marchandises": {
+    "h1": "Matériel et marchandises : {{m:ce qui circule}} dans l'entreprise.",
+    "lede": "Matériel et marchandises : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Matériel et marchandises — Comparateur Pro",
+    "description": "Matériel et marchandises : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-multirisque-pro-locaux-professionnels": {
+    "h1": "Assurer ses locaux pro : {{m:le lieu}}, avant le contrat.",
+    "lede": "Quatre situations de locaux, quatre façons de qualifier le besoin : ne choisissez pas le contrat avant d'avoir décrit le lieu.",
+    "title": "Assurance des locaux professionnels — Comparateur Pro",
+    "description": "Quatre situations de locaux, quatre façons de qualifier le besoin : ne choisissez pas le contrat avant d'avoir décrit le lieu.",
+    "objective": "Page d’orientation des propriétaires et locataires vers les quatre types de locaux : local commercial, entrepôt, usine et bureaux ; qualification du besoin et mise en relation."
+  },
+  "assurances-multirisque-pro-locaux-professionnels-local-commercial": {
+    "h1": "Local commercial : {{m:le flux, le stock, le public}}.",
+    "lede": "Assurance local commercial : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Assurance local commercial — Comparateur Pro",
+    "description": "Assurance local commercial : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Boutiques et points de vente : bâtiment, vitrine, incendie, vol et marchandises selon les offres."
+  },
+  "assurances-multirisque-pro-locaux-professionnels-entrepot": {
+    "h1": "Entrepôt : {{m:la concentration de valeur}} change l'analyse.",
+    "lede": "Assurance entrepôt : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Assurance entrepôt — Comparateur Pro",
+    "description": "Assurance entrepôt : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Entrepôts et plateformes logistiques : bâtiment, stocks, incendie et risques associés selon les offres."
+  },
+  "assurances-multirisque-pro-locaux-professionnels-usine-locaux-industriels": {
+    "h1": "Usine et locaux industriels : {{m:les procédés et l'environnement}}.",
+    "lede": "Assurance usine et locaux industriels : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Usine et locaux industriels — Comparateur Pro",
+    "description": "Assurance usine et locaux industriels : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Sites de production et bâtiments industriels : équipements, incendie, machines et pertes d’exploitation selon les offres."
+  },
+  "assurances-multirisque-pro-locaux-professionnels-bureaux": {
+    "h1": "Bureaux : {{m:un risque plus précis}} qu'un local générique.",
+    "lede": "Assurance bureaux : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Assurance bureaux — Comparateur Pro",
+    "description": "Assurance bureaux : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Cabinets, agences et bureaux : locaux, mobilier, informatique et dégâts des eaux selon les offres."
+  },
+  "assurances-multirisque-pro-locaux-professionnels-pno-professionnel": {
+    "h1": "PNO professionnel : {{m:propriétaire sans occupation}}, une situation à qualifier.",
+    "lede": "Assurance propriétaire non occupant (PNO professionnel) : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "PNO professionnel — Comparateur Pro",
+    "description": "Assurance propriétaire non occupant (PNO professionnel) : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Qualifier le propriétaire bailleur non occupant, le type de local et l’usage ; offre à confirmer auprès des partenaires."
+  },
+  "assurances-construction": {
+    "h1": "Construction : {{m:le chantier et les garants}}.",
+    "lede": "Assurance construction : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "title": "Assurance construction — Comparateur Pro",
+    "description": "Assurance construction : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "objective": "Risques spécifiques aux travaux et chantiers"
+  },
+  "assurances-construction-decennale": {
+    "h1": "Assurance décennale : {{m:la garantie qui suit l'ouvrage}}.",
+    "lede": "Assurance décennale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Assurance décennale — Comparateur Pro",
+    "description": "Assurance décennale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-construction-tous-risques-chantier": {
+    "h1": "Tous risques chantier : {{m:protéger l'ouvrage en cours}}.",
+    "lede": "Tous risques chantier : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Tous risques chantier — Comparateur Pro",
+    "description": "Tous risques chantier : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-construction-dommages-ouvrage": {
+    "h1": "Dommages-ouvrage : {{m:un droit distinct}} de la décennale.",
+    "lede": "Dommages-ouvrage : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Dommages-ouvrage — Comparateur Pro",
+    "description": "Dommages-ouvrage : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-vehicules-pro": {
+    "h1": "Véhicules professionnels : {{m:la mobilité d'entreprise}}.",
+    "lede": "Assurance véhicules professionnels : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "title": "Assurance véhicules professionnels — Comparateur Pro",
+    "description": "Assurance véhicules professionnels : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "objective": "Mobilité d’entreprise, utilitaires et flottes"
+  },
+  "assurances-vehicules-pro-auto-utilitaire": {
+    "h1": "Auto et utilitaire pro : {{m:l'usage professionnel}}.",
+    "lede": "Auto et utilitaire professionnel : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Auto et utilitaire professionnel — Comparateur Pro",
+    "description": "Auto et utilitaire professionnel : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-vehicules-pro-flotte-automobile": {
+    "h1": "Flotte automobile : {{m:une gestion de contrats}}, pas une seule voiture.",
+    "lede": "Flotte automobile : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Flotte automobile — Comparateur Pro",
+    "description": "Flotte automobile : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-vehicules-pro-marchandises-transportees": {
+    "h1": "Marchandises transportées : {{m:le risque en transit}}.",
+    "lede": "Marchandises transportées : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Marchandises transportées — Comparateur Pro",
+    "description": "Marchandises transportées : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-cyber": {
+    "h1": "Cyberassurance : {{m:le risque numérique}} comme risque métier.",
+    "lede": "Un incident numérique peut interrompre l'activité : la demande doit préciser l'usage des outils et les données concernées.",
+    "title": "Cyberassurance — Comparateur Pro",
+    "description": "Un incident numérique peut interrompre l'activité : la demande doit préciser l'usage des outils et les données concernées.",
+    "objective": "Cyberattaques, incidents numériques et continuité"
+  },
+  "assurances-protection-juridique": {
+    "h1": "Protection juridique : {{m:l'accès à un recours}}.",
+    "lede": "Protection juridique professionnelle : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "title": "Protection juridique professionnelle — Comparateur Pro",
+    "description": "Protection juridique professionnelle : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "objective": "Prévention, assistance et litiges professionnels"
+  },
+  "assurances-protection-sociale": {
+    "h1": "Protection sociale : {{m:individuel ou collectif}}, deux démarches différentes.",
+    "lede": "La protection sociale ne se présente pas sous une forme unique : le statut et l'organisation de l'entreprise changent la démarche.",
+    "title": "Protection sociale — Comparateur Pro",
+    "description": "La protection sociale ne se présente pas sous une forme unique : le statut et l'organisation de l'entreprise changent la démarche.",
+    "objective": "Distinguer protection individuelle des TNS et protection collective des salariés ; orienter vers les LP SEA existantes."
+  },
+  "assurances-sante-prevoyance": {
+    "h1": "Protection sociale des TNS : {{m:santé et prévoyance}}, à distinguer de la retraite.",
+    "lede": "Santé, prévoyance et retraite ne se répondent pas toujours de la même manière : distinguons d'abord le statut et l'objectif.",
+    "title": "Protection sociale individuelle (TNS) — Comparateur Pro",
+    "description": "Santé, prévoyance et retraite ne se répondent pas toujours de la même manière : distinguons d'abord le statut et l'objectif.",
+    "objective": "Protection sociale individuelle : santé, prévoyance et loi Madelin des indépendants ; orienter vers la LP TNS existante."
+  },
+  "assurances-sante-prevoyance-loi-madelin": {
+    "h1": "Loi Madelin : {{m:un dispositif fiscal}}, pas une garantie.",
+    "lede": "Loi Madelin – protection sociale des TNS : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Loi Madelin – protection sociale des TNS — Comparateur Pro",
+    "description": "Loi Madelin – protection sociale des TNS : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Expliquer le dispositif Madelin, la santé et la prévoyance des TNS, les conditions et plafonds de déductibilité, et le lien avec le PER individuel."
+  },
+  "assurances-sante-prevoyance-sante-independants": {
+    "h1": "Santé des indépendants : {{m:vérifier l'éligibilité}} avant de s'engager.",
+    "lede": "Santé des indépendants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Santé des indépendants — Comparateur Pro",
+    "description": "Santé des indépendants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Garanties santé des indépendants, conditions et éligibilité au dispositif Madelin."
+  },
+  "assurances-sante-prevoyance-prevoyance-independants": {
+    "h1": "Prévoyance des indépendants : {{m:l'arrêt d'activité}}.",
+    "lede": "Prévoyance des indépendants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Prévoyance des indépendants — Comparateur Pro",
+    "description": "Prévoyance des indépendants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Garanties prévoyance des indépendants, conditions et éligibilité au dispositif Madelin."
+  },
+  "assurances-sante-prevoyance-prevoyance-dirigeant": {
+    "h1": "Prévoyance du dirigeant : {{m:le statut, avant la garantie}}.",
+    "lede": "Prévoyance du dirigeant : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Prévoyance du dirigeant — Comparateur Pro",
+    "description": "Prévoyance du dirigeant : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Qualifier le statut du dirigeant et ses besoins de protection ; distinguer la prévoyance TNS et les autres statuts selon offres."
+  },
+  "assurances-sante-prevoyance-protection-sociale-collective": {
+    "h1": "Protection sociale collective : {{m:l'entreprise et le contrat}}.",
+    "lede": "Protection sociale collective : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "title": "Protection sociale collective — Comparateur Pro",
+    "description": "Protection sociale collective : les garanties varient selon le contrat ; commencez par nommer le risque principal et le périmètre.",
+    "objective": "Protection sociale des salariés et des entreprises : santé et prévoyance collective, selon l’offre."
+  },
+  "assurances-sante-prevoyance-mutuelle-collective": {
+    "h1": "Mutuelle collective : {{m:la base légale et les options}}.",
+    "lede": "Mutuelle collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Mutuelle collective — Comparateur Pro",
+    "description": "Mutuelle collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-sante-prevoyance-prevoyance-collective": {
+    "h1": "Prévoyance collective : {{m:au-delà de la base}}.",
+    "lede": "Prévoyance collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Prévoyance collective — Comparateur Pro",
+    "description": "Prévoyance collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-epargne-retraite": {
+    "h1": "Épargne et retraite : {{m:distinguer les sujets}}.",
+    "lede": "Retraite, épargne salariale et patrimoine ne se confondent pas : chaque solution répond à un besoin et à une échéance différents.",
+    "title": "Épargne, retraite et patrimoine — Comparateur Pro",
+    "description": "Retraite, épargne salariale et patrimoine ne se confondent pas : chaque solution répond à un besoin et à une échéance différents.",
+    "objective": "Solutions de retraite, épargne et gestion du patrimoine pour les dirigeants et leurs équipes"
+  },
+  "assurances-epargne-retraite-retraite-dirigeant": {
+    "h1": "Retraite du dirigeant : {{m:PER ou contrat ancien}}.",
+    "lede": "Retraite du dirigeant : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Retraite du dirigeant — Comparateur Pro",
+    "description": "Retraite du dirigeant : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Panorama des solutions de retraite du dirigeant et orientation vers le PER individuel selon son statut"
+  },
+  "assurances-epargne-retraite-per-individuel": {
+    "h1": "PER individuel : {{m:un véhicule d'épargne}}, pas une promesse de rendement.",
+    "lede": "Retraite individuelle (PERin) : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Retraite individuelle (PERin) — Comparateur Pro",
+    "description": "Retraite individuelle (PERin) : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Préparer sa retraite : PER individuel, versements, fiscalité et sorties ; distinguer les anciens contrats retraite Madelin et les possibilités de transfert."
+  },
+  "assurances-epargne-retraite-gestion-patrimoine-dirigeants": {
+    "h1": "Patrimoine du dirigeant : {{m:une vue d'ensemble}}.",
+    "lede": "Gestion de patrimoine des dirigeants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Patrimoine du dirigeant — Comparateur Pro",
+    "description": "Gestion de patrimoine des dirigeants : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Présentation des besoins patrimoniaux du dirigeant et mise en relation avec un partenaire compétent, si disponible."
+  },
+  "assurances-epargne-retraite-epargne-salariale": {
+    "h1": "Épargne salariale : {{m:un outil collectif}}.",
+    "lede": "Épargne salariale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Épargne salariale — Comparateur Pro",
+    "description": "Épargne salariale : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Critères de choix, garanties et exclusions à comparer selon les offres des partenaires ; formulaire de mise en relation."
+  },
+  "assurances-epargne-retraite-retraite-collective": {
+    "h1": "Retraite collective : {{m:une décision d'entreprise}}.",
+    "lede": "Retraite collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "title": "Retraite collective — Comparateur Pro",
+    "description": "Retraite collective : la demande gagne à décrire l'objet, le site ou la situation concernée avant de comparer les garanties.",
+    "objective": "Solutions de retraite collective d’entreprise selon offres partenaires et critères d’éligibilité."
+  },
+  "metiers": {
+    "h1": "Votre métier change la question : {{m:partez de l'activité}}.",
+    "lede": "Partir du métier permet de nommer les situations concrètes : un chantier, un local, une intervention chez le client, une flotte.",
+    "title": "Votre métier : retrouver la bonne page — Comparateur Pro",
+    "description": "Partir du métier permet de nommer les situations concrètes : un chantier, un local, une intervention chez le client, une flotte.",
+    "objective": "Accès aux LP par secteur d’activité et aux partenaires susceptibles de répondre au besoin."
+  },
+  "metiers-btp": {
+    "h1": "Bâtiment et travaux publics : {{m:le site, le chantier, le responsable}}.",
+    "lede": "Bâtiment et travaux publics : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Bâtiment et travaux publics — Comparateur Pro",
+    "description": "Bâtiment et travaux publics : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Artisans, constructeurs et entreprises du BTP ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-btp-plombier": {
+    "h1": "Plombier-chauffagiste : {{m:le domicile d'un client}}, pas seulement le vôtre.",
+    "lede": "Plombier-chauffagiste : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Plombier-chauffagiste — Comparateur Pro",
+    "description": "Plombier-chauffagiste : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-btp-electricien": {
+    "h1": "Électricien : {{m:l'intervention chez le client}}.",
+    "lede": "Électricien : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Électricien — Comparateur Pro",
+    "description": "Électricien : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-btp-macon": {
+    "h1": "Maçon : {{m:le site et l'ouvrage}}.",
+    "lede": "Maçon : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Maçon — Comparateur Pro",
+    "description": "Maçon : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-btp-peintre": {
+    "h1": "Peintre : {{m:les surfaces et les déplacements}}.",
+    "lede": "Peintre : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Peintre — Comparateur Pro",
+    "description": "Peintre : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-commerces": {
+    "h1": "Commerce de proximité : {{m:le magasin, le stock, la clientèle}}.",
+    "lede": "Commerce de proximité : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Commerce de proximité — Comparateur Pro",
+    "description": "Commerce de proximité : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Commerces, boutiques et points de vente ; orientation vers les offres des assureurs partenaires ; lien vers Assurance local commercial."
+  },
+  "metiers-commerces-boulangerie": {
+    "h1": "Boulangerie-pâtisserie : {{m:l'atelier, le froid, le public}}.",
+    "lede": "Boulangerie-pâtisserie : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Boulangerie-pâtisserie — Comparateur Pro",
+    "description": "Boulangerie-pâtisserie : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-commerces-commerce-alimentaire": {
+    "h1": "Commerce alimentaire : {{m:la chaîne du froid}}.",
+    "lede": "Commerce alimentaire : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Commerce alimentaire — Comparateur Pro",
+    "description": "Commerce alimentaire : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-commerce-de-gros": {
+    "h1": "Commerce de gros : {{m:la logistique}} derrière la vente.",
+    "lede": "Commerce de gros et distribution B2B : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Commerce de gros et distribution B2B — Comparateur Pro",
+    "description": "Commerce de gros et distribution B2B : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Grossistes, distributeurs, importateurs et négociants : entrepôts, stocks, marchandises transportées, RC après livraison et pertes d’exploitation. ; orientation vers les offres des assureurs partenaires ; lien vers Assurance entrepôt."
+  },
+  "metiers-hotellerie-restauration": {
+    "h1": "Hôtellerie-restauration : {{m:le public et l'ouvrage}}.",
+    "lede": "Hôtellerie et restauration : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Hôtellerie et restauration — Comparateur Pro",
+    "description": "Hôtellerie et restauration : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Cafés, hôtels, restaurants et traiteurs ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-hotellerie-restauration-restaurant": {
+    "h1": "Restaurant : {{m:la salle, la cuisine, le risque}}.",
+    "lede": "Restaurant : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Restaurant — Comparateur Pro",
+    "description": "Restaurant : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-hotellerie-restauration-hotel": {
+    "h1": "Hôtel : {{m:un établissement, plusieurs circulations}}.",
+    "lede": "Hôtel : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Hôtel — Comparateur Pro",
+    "description": "Hôtel : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-artisanat": {
+    "h1": "Artisanat : {{m:l'atelier et la clientèle}}.",
+    "lede": "Artisanat : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Artisanat — Comparateur Pro",
+    "description": "Artisanat : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Ateliers, métiers artisanaux et équipements ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-artisanat-coiffure-esthetique": {
+    "h1": "Coiffure et esthétique : {{m:un contact direct}} avec la clientèle.",
+    "lede": "Coiffure et esthétique : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Coiffure et esthétique — Comparateur Pro",
+    "description": "Coiffure et esthétique : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-industrie": {
+    "h1": "Industrie : {{m:les procédés et les équipements}}.",
+    "lede": "Industrie : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Industrie — Comparateur Pro",
+    "description": "Industrie : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Entreprises industrielles et manufacturières : sites de production, bris de machines, stocks, pertes d’exploitation, RC et cyberrisques ; orientation vers les offres des assureurs partenaires ; lien vers Assurance usine et locaux industriels."
+  },
+  "metiers-services-conseil": {
+    "h1": "Services, conseil et numérique : {{m:le risque souvent invisible}}.",
+    "lede": "Services, conseil et numérique : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Services, conseil et numérique — Comparateur Pro",
+    "description": "Services, conseil et numérique : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Prestations intellectuelles et activités digitales ; orientation vers les offres des assureurs partenaires ; lien vers Assurance bureaux."
+  },
+  "metiers-services-conseil-consultant": {
+    "h1": "Consultant : {{m:la responsabilité dans la mission}}.",
+    "lede": "Consultant : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Consultant — Comparateur Pro",
+    "description": "Consultant : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Assurances IARD pour consultants et sociétés de conseil ; garanties à confirmer sur la LP. ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-services-conseil-freelance-informatique": {
+    "h1": "Freelance informatique : {{m:l'hébergement et les données}}.",
+    "lede": "Freelance informatique : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Freelance informatique — Comparateur Pro",
+    "description": "Freelance informatique : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-services-conseil-agence-communication": {
+    "h1": "Agence de communication : {{m:le conseil et la production}}.",
+    "lede": "Agence de communication : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Agence de communication — Comparateur Pro",
+    "description": "Agence de communication : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-sante-professions-liberales": {
+    "h1": "Santé et professions libérales : {{m:un exercice encadré}}.",
+    "lede": "Santé et professions libérales : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Santé et professions libérales — Comparateur Pro",
+    "description": "Santé et professions libérales : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Risques spécifiques aux professions libérales ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-sante-professions-liberales-professionnels-sante": {
+    "h1": "Professionnels de santé : {{m:le patient, le dossier, l'établissement}}.",
+    "lede": "Professionnels de santé : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Professionnels de santé — Comparateur Pro",
+    "description": "Professionnels de santé : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-sante-professions-liberales-droit-chiffre": {
+    "h1": "Professions du droit et du chiffre : {{m:le conseil}} comme point de départ.",
+    "lede": "Professions du droit et du chiffre : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Professions du droit et du chiffre — Comparateur Pro",
+    "description": "Professions du droit et du chiffre : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-immobilier": {
+    "h1": "Immobilier : {{m:l'asset et la gestion}}.",
+    "lede": "Immobilier : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Immobilier — Comparateur Pro",
+    "description": "Immobilier : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Agents immobiliers et administrateurs de biens ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-immobilier-syndics-gestionnaires": {
+    "h1": "Syndics et gestionnaires : {{m:la gestion au quotidien}}.",
+    "lede": "Syndics et gestionnaires immobiliers : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Syndics et gestionnaires immobiliers — Comparateur Pro",
+    "description": "Syndics et gestionnaires immobiliers : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "RC professionnelle, protection juridique et besoins spécifiques ; vérifier l’appétence des partenaires."
+  },
+  "metiers-transport-logistique": {
+    "h1": "Transport et logistique : {{m:la chaîne en mouvement}}.",
+    "lede": "Transport et logistique : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Transport et logistique — Comparateur Pro",
+    "description": "Transport et logistique : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Transporteurs, coursiers, taxis et VTC ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-transport-logistique-taxi-vtc": {
+    "h1": "Taxi et VTC : {{m:le transport de personnes}}.",
+    "lede": "Taxi et VTC : les situations typiques donnent leur forme à la demande d'assurance.",
+    "title": "Taxi et VTC — Comparateur Pro",
+    "description": "Taxi et VTC : les situations typiques donnent leur forme à la demande d'assurance.",
+    "objective": "Risques du métier, assurances pertinentes et liens vers produits ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-associations": {
+    "h1": "Associations : {{m:une activité, des responsables}}.",
+    "lede": "Associations : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Associations — Comparateur Pro",
+    "description": "Associations : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Risques liés aux activités associatives ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-agriculture": {
+    "h1": "Agriculture : {{m:l'exploitation, les animaux, les bâtiments}}.",
+    "lede": "Agriculture : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Agriculture — Comparateur Pro",
+    "description": "Agriculture : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Assurances des agriculteurs et exploitations agricoles ; offre à confirmer selon le contenu de la LP. ; orientation vers les offres des assureurs partenaires."
+  },
+  "metiers-garages-automobile": {
+    "h1": "Garages : {{m:la réparation et la rétention}}.",
+    "lede": "Garages et professionnels de l’automobile : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Garages et professionnels de l’automobile — Comparateur Pro",
+    "description": "Garages et professionnels de l’automobile : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "RC, multirisque et locaux ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "metiers-e-commerce": {
+    "h1": "E-commerce : {{m:la vente à distance}}.",
+    "lede": "E-commerce : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "E-commerce — Comparateur Pro",
+    "description": "E-commerce : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "RC, cyber, stocks et marchandises ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "metiers-franchises": {
+    "h1": "Franchisés : {{m:le réseau et le contrat}}.",
+    "lede": "Franchisés : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Franchisés — Comparateur Pro",
+    "description": "Franchisés : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Multirisque, RC et protection sociale ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "metiers-nettoyage": {
+    "h1": "Entreprises de nettoyage : {{m:l'intervention chez autrui}}.",
+    "lede": "Entreprises de nettoyage : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Entreprises de nettoyage — Comparateur Pro",
+    "description": "Entreprises de nettoyage : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "RC professionnelle et véhicules ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "metiers-securite": {
+    "h1": "Entreprises de sécurité : {{m:la mission de surveillance}}.",
+    "lede": "Entreprises de sécurité : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Entreprises de sécurité — Comparateur Pro",
+    "description": "Entreprises de sécurité : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "Responsabilité civile et risques du métier ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "metiers-formation": {
+    "h1": "Organismes de formation : {{m:l'organisation et les participants}}.",
+    "lede": "Organismes de formation : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "title": "Organismes de formation — Comparateur Pro",
+    "description": "Organismes de formation : les risques se lisent dans les gestes, les lieux et les objets de l'activité.",
+    "objective": "RC professionnelle et locaux ; vérifier les offres des partenaires et leur capacité à recevoir ces leads."
+  },
+  "entreprises": {
+    "h1": "Votre entreprise : {{m:le statut avant le contrat}}.",
+    "lede": "Le statut juridique, la taille et l'organisation de l'entreprise changent la façon de présenter le besoin.",
+    "title": "Votre entreprise : retrouver la bonne page — Comparateur Pro",
+    "description": "Le statut juridique, la taille et l'organisation de l'entreprise changent la façon de présenter le besoin.",
+    "objective": "Orientation selon le profil, le statut et la taille de l’entreprise ; mise en relation avec les partenaires."
+  },
+  "entreprises-micro-entrepreneurs": {
+    "h1": "Micro-entrepreneur et freelance : {{m:un statut simple}}, mais des garanties à vérifier.",
+    "lede": "Micro-entrepreneurs et freelances : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "title": "Micro-entrepreneurs et freelances — Comparateur Pro",
+    "description": "Micro-entrepreneurs et freelances : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "objective": "Offres ciblées pour indépendants, avec accès au PER individuel et à la gestion de patrimoine ; mise en relation selon le profil."
+  },
+  "entreprises-creation-entreprise": {
+    "h1": "Créer une entreprise : {{m:partir du bon état d'esprit}}.",
+    "lede": "Créateurs d’entreprise : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "title": "Créateurs d’entreprise — Comparateur Pro",
+    "description": "Créateurs d’entreprise : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "objective": "Diagnostic de démarrage, premières couvertures et préparation de la retraite du dirigeant ; mise en relation selon le profil."
+  },
+  "entreprises-tpe-pme": {
+    "h1": "TPE et PME : {{m:l'activité qui compte}}.",
+    "lede": "TPE et PME : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "title": "TPE et PME — Comparateur Pro",
+    "description": "TPE et PME : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "objective": "Protection de l’entreprise et de ses salariés, retraite individuelle et accompagnement patrimonial du dirigeant ; mise en relation selon le profil."
+  },
+  "entreprises-eti-grandes-entreprises": {
+    "h1": "ETI et grandes entreprises : {{m:la gouvernance des contrats}}.",
+    "lede": "ETI et grandes entreprises : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "title": "ETI et grandes entreprises — Comparateur Pro",
+    "description": "ETI et grandes entreprises : le statut, la taille et l'organisation de l'entreprise orientent vers les garanties à examiner.",
+    "objective": "Risques complexes, offres sur mesure ; mise en relation selon le profil."
+  },
+  "besoins": {
+    "h1": "Votre besoin : {{m:commencez par la situation}}.",
+    "lede": "Une intention donne souvent le bon point de départ : changer, renouveler, couvrir un nouveau local ou sécuriser une activité.",
+    "title": "Votre besoin : retrouver la bonne page — Comparateur Pro",
+    "description": "Une intention donne souvent le bon point de départ : changer, renouveler, couvrir un nouveau local ou sécuriser une activité.",
+    "objective": "Entrée par intention ; raccourcis vers les offres existantes (activité, locaux, RC, salariés, dirigeant, retraite, création), et quatre parcours de situation."
+  },
+  "besoins-changer-assurance-professionnelle": {
+    "h1": "Changer d'assurance pro : {{m:partir de l'actuel}}.",
+    "lede": "Changer d’assurance professionnelle : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "title": "Changer d'assurance pro — Comparateur Pro",
+    "description": "Changer d’assurance professionnelle : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "objective": "Qualifier le contrat actuel, motif de changement, activité et échéance ; orienter vers un partenaire."
+  },
+  "besoins-renouvellement-assurance-professionnelle": {
+    "h1": "Renouveler : {{m:la date, pas l'automatisme}}.",
+    "lede": "Renouveler mon assurance professionnelle : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "title": "Renouveler son assurance pro — Comparateur Pro",
+    "description": "Renouveler mon assurance professionnelle : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "objective": "Qualifier la date d’échéance, le type d’assurance et les besoins renouvelés ; transmission au partenaire."
+  },
+  "besoins-assurance-apres-resiliation": {
+    "h1": "Après résiliation : {{m:reprendre sans trou}}.",
+    "lede": "Assurance professionnelle après résiliation : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "title": "Assurance après résiliation — Comparateur Pro",
+    "description": "Assurance professionnelle après résiliation : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "objective": "Qualifier la situation de résiliation et vérifier l’appétence des partenaires sans promettre une acceptation."
+  },
+  "besoins-assurance-multi-etablissements": {
+    "h1": "Plusieurs établissements : {{m:une vue d'ensemble}}.",
+    "lede": "Assurer plusieurs établissements : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "title": "Assurer plusieurs établissements — Comparateur Pro",
+    "description": "Assurer plusieurs établissements : la situation actuelle fournit le contexte ; la demande formalise ensuite le besoin.",
+    "objective": "Qualifier le nombre de sites, les activités, locaux et besoins de couverture ; orienter si partenaires disponibles."
+  },
+  "conseils": {
+    "h1": "Conseils et ressources : {{m:les bonnes questions}}.",
+    "lede": "Les guides rassemblent les notions utiles pour préparer la demande, sans promesse de tarif ni engagement de souscription.",
+    "title": "Conseils et ressources : retrouver la bonne page — Comparateur Pro",
+    "description": "Les guides rassemblent les notions utiles pour préparer la demande, sans promesse de tarif ni engagement de souscription.",
+    "objective": "Guides d’aide à la décision et prévention"
+  },
+  "conseils-assurances-obligatoires": {
+    "h1": "Assurances obligatoires : {{m:ce qui est exigé}}, selon le contexte.",
+    "lede": "Assurances obligatoires : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Assurances obligatoires — Comparateur Pro",
+    "description": "Assurances obligatoires : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Guide par activité, avec vérification réglementaire"
+  },
+  "conseils-prix-assurance-pro": {
+    "h1": "Combien coûte une assurance pro ? {{m:plusieurs facteurs}}.",
+    "lede": "Combien coûte une assurance pro ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Combien coûte une assurance pro ? — Comparateur Pro",
+    "description": "Combien coûte une assurance pro ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Comparer les facteurs de prix et les garanties selon le profil ; orienter vers les demandes de devis, sans promettre de tarifs instantanés."
+  },
+  "conseils-rc-pro-ou-multirisque": {
+    "h1": "RC pro ou multirisque : {{m:deux périmètres}}, pas deux formules identiques.",
+    "lede": "RC pro ou multirisque ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "RC pro ou multirisque ? — Comparateur Pro",
+    "description": "RC pro ou multirisque ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Comparer les besoins et garanties"
+  },
+  "conseils-prevention-risques": {
+    "h1": "Prévention : {{m:réduire le risque}} avant l'incident.",
+    "lede": "Prévention des risques : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Prévention des risques — Comparateur Pro",
+    "description": "Prévention des risques : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Bonnes pratiques : locaux, cyber, mobilité"
+  },
+  "conseils-faq": {
+    "h1": "FAQ assurance pro : {{m:les questions qui reviennent}}.",
+    "lede": "FAQ assurance professionnelle : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "FAQ assurance professionnelle — Comparateur Pro",
+    "description": "FAQ assurance professionnelle : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Réponses aux questions fréquentes"
+  },
+  "conseils-glossaire": {
+    "h1": "Glossaire : {{m:les mots de l'assurance pro}}.",
+    "lede": "Glossaire : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Glossaire — Comparateur Pro",
+    "description": "Glossaire : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Définitions et termes de contrats"
+  },
+  "contact": {
+    "h1": "Demander un devis : {{m:un parcours}}, pas un formulaire isolé.",
+    "lede": "Le parcours de demande est conçu pour qualifier le besoin avant l'échange avec les assureurs partenaires.",
+    "title": "Devis et mise en relation : retrouver la bonne page — Comparateur Pro",
+    "description": "Le parcours de demande est conçu pour qualifier le besoin avant l'échange avec les assureurs partenaires.",
+    "objective": "Entrée vers les formulaires de qualification des besoins, transmission aux partenaires assureurs et demande de contact."
+  },
+  "contact-devis": {
+    "h1": "Demander des devis : {{m:précisez le besoin}}, le reste s'organise.",
+    "lede": "Quelques informations suffisent à démarrer : l'activité, l'effectif, le besoin principal, puis vos coordonnées.",
+    "title": "Demander des devis — Comparateur Pro",
+    "description": "Quelques informations suffisent à démarrer : l'activité, l'effectif, le besoin principal, puis vos coordonnées.",
+    "objective": "Formulaire de qualification : activité, besoin, coordonnées, information sur la transmission au partenaire ; pas de devis garanti ou de souscription directe."
+  },
+  "contact-rappel": {
+    "h1": "Être rappelé : {{m:choisir une fenêtre}}.",
+    "lede": "Vous préférez échanger plus tard ? Choisissez une fenêtre de préférence ; la demande reste un prélude à l'échange.",
+    "title": "Être rappelé — Comparateur Pro",
+    "description": "Vous préférez échanger plus tard ? Choisissez une fenêtre de préférence ; la demande reste un prélude à l'échange.",
+    "objective": "Demande de rappel par un partenaire ou par le service d’orientation selon le parcours réel."
+  },
+  "contact-diagnostic-assurances": {
+    "h1": "Diagnostic assurance : {{m:4 étapes}} pour qualifier le besoin.",
+    "lede": "Le diagnostic organise le besoin en quatre étapes : activité, taille et statut, locaux et garanties, coordonnées.",
+    "title": "Diagnostic assurance professionnelle en 4 étapes — Comparateur Pro",
+    "description": "Le diagnostic organise le besoin en quatre étapes : activité, taille et statut, locaux et garanties, coordonnées.",
+    "objective": "Parcours indicatif : activité, taille, locaux, risques et besoins ; orienter vers les LP adaptées. Proposer les besoins complémentaires au choix de l’utilisateur."
+  },
+  "assistance": {
+    "h1": "Aide et contact : {{m:suivre une demande}}.",
+    "lede": "Suivre une demande, comprendre le fonctionnement du service ou retrouver un élément de contrat : voici les bonnes adresses.",
+    "title": "Aide et contact : retrouver la bonne page — Comparateur Pro",
+    "description": "Suivre une demande, comprendre le fonctionnement du service ou retrouver un élément de contrat : voici les bonnes adresses.",
+    "objective": "Assistance limitée aux demandes de mise en relation et questions sur le fonctionnement du comparateur."
+  },
+  "assistance-suivi-demande": {
+    "h1": "Suivre ma demande : {{m:la référence compte}}.",
+    "lede": "Suivre ma demande : le rôle de Comparateur Pro reste limité à la mise en relation ; les démarches contractuelles suivent le contrat.",
+    "title": "Suivre ma demande — Comparateur Pro",
+    "description": "Suivre ma demande : le rôle de Comparateur Pro reste limité à la mise en relation ; les démarches contractuelles suivent le contrat.",
+    "objective": "Informations sur les prochaines étapes et contact du service pour une demande transmise ; suivi en ligne uniquement si disponible."
+  },
+  "assistance-qui-contacter-sinistre": {
+    "h1": "Déclarer un sinistre : {{m:le contact prévu au contrat}} d'abord.",
+    "lede": "À qui déclarer un sinistre ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Déclarer un sinistre — Comparateur Pro",
+    "description": "À qui déclarer un sinistre ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Indiquer que les déclarations, l’instruction et l’indemnisation relèvent de l’assureur ou de son gestionnaire ; orienter vers le contact du contrat."
+  },
+  "assistance-attestations-contrats": {
+    "h1": "Attestations et contrats : {{m:où les retrouver}}.",
+    "lede": "Où obtenir mes attestations et contrats ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "title": "Attestations et contrats — Comparateur Pro",
+    "description": "Où obtenir mes attestations et contrats ? : les notions utiles pour poser les bonnes questions avant l'échange.",
+    "objective": "Orienter vers l’assureur ou son intermédiaire désigné ; Comparateur Pro ne délivre pas d’attestation ni de contrat."
+  },
+  "assistance-nous-contacter": {
+    "h1": "Nous contacter : {{m:une question sur le service}}.",
+    "lede": "Nous contacter : le rôle de Comparateur Pro reste limité à la mise en relation ; les démarches contractuelles suivent le contrat.",
+    "title": "Nous contacter — Comparateur Pro",
+    "description": "Nous contacter : le rôle de Comparateur Pro reste limité à la mise en relation ; les démarches contractuelles suivent le contrat.",
+    "objective": "Contact de Comparateur Pro pour questions sur le service ou l’envoi d’une demande, pas pour la gestion de contrats."
+  },
+  "informations": {
+    "h1": "Informations légales : {{m:le cadre du service}}.",
+    "lede": "Qui sommes-nous, comment la demande est transmise, quelles données sont collectées : les informations qui entourent le service.",
+    "title": "À propos et informations légales : retrouver la bonne page — Comparateur Pro",
+    "description": "Qui sommes-nous, comment la demande est transmise, quelles données sont collectées : les informations qui entourent le service.",
+    "objective": "Réassurance et transparence"
+  },
+  "informations-qui-sommes-nous": {
+    "h1": "Qui sommes-nous ? {{m:un service de mise en relation}}.",
+    "lede": "Comparateur Pro est un service de mise en relation avec des assureurs partenaires ; il ne souscrit pas au contrat.",
+    "title": "Qui sommes-nous ? — Comparateur Pro",
+    "description": "Comparateur Pro est un service de mise en relation avec des assureurs partenaires ; il ne souscrit pas au contrat.",
+    "objective": "Présentation de Comparateur Pro comme plateforme de génération de leads et mise en relation avec des assureurs partenaires ; préciser son rôle réel."
+  },
+  "informations-fonctionnement": {
+    "h1": "Comment fonctionne Comparateur Pro : {{m:de la demande à l'échange}}.",
+    "lede": "De la description du besoin au premier échange : le parcours est simple, mais il ne remplace pas l'évaluation de l'assureur partenaire.",
+    "title": "Comment fonctionne Comparateur Pro ? — Comparateur Pro",
+    "description": "De la description du besoin au premier échange : le parcours est simple, mais il ne remplace pas l'évaluation de l'assureur partenaire.",
+    "objective": "Expliquer le parcours : qualification de la demande, transmission aux partenaires, prise de contact ; transparence sur le périmètre et l’absence de souscription directe."
+  },
+  "informations-partenaires-transparence": {
+    "h1": "Partenaires et transparence : {{m:le rôle de chacun}}.",
+    "lede": "Le rôle de chacun doit rester lisible : Comparateur Pro qualifie la demande ; l'assureur partenaire évalue et contractualise.",
+    "title": "Partenaires et transparence — Comparateur Pro",
+    "description": "Le rôle de chacun doit rester lisible : Comparateur Pro qualifie la demande ; l'assureur partenaire évalue et contractualise.",
+    "objective": "Présenter le périmètre des partenaires, les modalités de mise en relation, de référencement et de rémunération selon le modèle réel ; critères de classement si applicables."
+  },
+  "informations-mentions-legales": {
+    "h1": "Mentions légales : {{m:identité et responsabilité}}.",
+    "lede": "Identité de l'éditeur, rôle du service et mentions applicables : éléments à finaliser avant publication.",
+    "title": "Mentions légales — Comparateur Pro",
+    "description": "Identité de l'éditeur, rôle du service et mentions applicables : éléments à finaliser avant publication.",
+    "objective": "Identité de l’éditeur, rôle et statut juridique réel, mentions applicables à valider ; ne pas présenter Comparateur Pro comme assureur."
+  },
+  "informations-confidentialite": {
+    "h1": "Confidentialité : {{m:les données partagées}}.",
+    "lede": "Les données transmises servent à mettre en relation ; leur périmètre, leur conservation et leurs destinataires doivent être précisés.",
+    "title": "Politique de confidentialité — Comparateur Pro",
+    "description": "Les données transmises servent à mettre en relation ; leur périmètre, leur conservation et leurs destinataires doivent être précisés.",
+    "objective": "Information sur les données collectées et leur transmission aux partenaires, finalités, destinataires et droits ; à valider avec le responsable de traitement."
+  },
+  "informations-cookies": {
+    "h1": "Cookies : {{m:choisir les réglages}}.",
+    "lede": "Le choix des traceurs doit être présenté clairement ; les préférences disponibles sont à valider avant mise en ligne.",
+    "title": "Gestion des cookies — Comparateur Pro",
+    "description": "Le choix des traceurs doit être présenté clairement ; les préférences disponibles sont à valider avant mise en ligne.",
+    "objective": "Choix et préférences de consentement"
+  },
+  "informations-reclamations": {
+    "h1": "Réclamations et médiation : {{m:la procédure}}.",
+    "lede": "Une réclamation sur le service ne suit pas le même circuit qu'une réclamation sur un contrat : les distinguer évite les malentendus.",
+    "title": "Réclamations et médiation — Comparateur Pro",
+    "description": "Une réclamation sur le service ne suit pas le même circuit qu'une réclamation sur un contrat : les distinguer évite les malentendus.",
+    "objective": "Réclamations relatives au service de mise en relation ; distinguer les réclamations relatives au contrat, à adresser à l’assureur. Procédure à valider."
+  },
+  "informations-accessibilite": {
+    "h1": "Accessibilité : {{m:un parcours de lecture}}.",
+    "lede": "Un parcours lisible, navigable au clavier et utilisable sans surcharge visuelle : ces engagements structurent le site.",
+    "title": "Accessibilité — Comparateur Pro",
+    "description": "Un parcours lisible, navigable au clavier et utilisable sans surcharge visuelle : ces engagements structurent le site.",
+    "objective": "Informations d’accessibilité à adapter au site"
+  }
+}
