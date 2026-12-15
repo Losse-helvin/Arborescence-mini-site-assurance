@@ -284,7 +284,7 @@ def lp_block(page: dict) -> str:
         '<span class="stamp stamp--yellow">Demande existante</span>'
         '</div>'
         '<p>Ce parcours de demande est déjà en ligne. Il est accessible directement, sans redirection ni modification de son adresse.</p>'
-        f'{external_link(page["lp"], "Ouvrir la demande existante", "btn btn--yellow")}'
+        f'{external_link(page["lp"], page["cta"], "btn btn--yellow")}'
         '</section>'
     )
 
@@ -957,7 +957,7 @@ def build_urls_check() -> None:
     import csv
     output = ROOT / "urls-check.csv"
     with output.open("w", encoding="utf-8-sig", newline="") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["URL", "titre", "niveau", "priorité"])
         for page in PAGES:
             writer.writerow([page["url"], EDIT[page["id"]]["title"], page["depth"], page["priority"]])

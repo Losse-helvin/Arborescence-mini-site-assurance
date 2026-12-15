@@ -251,9 +251,28 @@
   border-color: var(--yellow);
   color: var(--yellow);
 }
+.form-status__box--ink .stamp--yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.form-status__box--ink h3 {
+  color: var(--paper);
+}
 .form-status__box--ink p,
 .form-status__box--ink li {
   color: #e8e0d1;
+}
+.form-status__box--ink .btn--ghost {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+.form-status__box--ink .btn--ghost:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.form-status__box--ink .btn--ghost:focus-visible {
+  outline-color: var(--yellow);
 }
 .form-status h3 {
   margin: 10px 0 4px;
@@ -369,6 +388,9 @@
 }
 .mega__direct a:hover {
   color: var(--yellow);
+}
+.mega__direct :where(a, button):focus-visible {
+  outline-color: var(--yellow);
 }
 .mega__close {
   display: none;

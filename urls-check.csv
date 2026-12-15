@@ -1,0 +1,112 @@
+﻿URL,titre,niveau,priorité
+/,Assurances professionnelles : un parcours clair pour qualifier le besoin,1,P1
+/assurances,Assurances à comparer : retrouver la bonne page — Comparateur Pro,1,P1
+/assurances/activite-professionnelle,Assurances de l’activité professionnelle — Comparateur Pro,2,P1
+/assurances/rc-pro,Responsabilité civile professionnelle — Comparateur Pro,3,P1
+/assurances/rc-pro/rc-exploitation,RC exploitation — Comparateur Pro,4,P2
+/assurances/rc-pro/rc-dirigeants,RC des dirigeants — Comparateur Pro,4,P2
+/assurances/rc-pro/rc-medicale,Responsabilité civile médicale — Comparateur Pro,4,P2
+/assurances/multirisque-pro,Multirisque professionnelle — Comparateur Pro,3,P1
+/assurances/multirisque-pro/perte-exploitation,Perte d’exploitation — Comparateur Pro,4,P2
+/assurances/multirisque-pro/materiel-marchandises,Matériel et marchandises — Comparateur Pro,4,P2
+/assurances/multirisque-pro/locaux-professionnels,Assurance des locaux professionnels — Comparateur Pro,3,P1
+/assurances/multirisque-pro/locaux-professionnels/local-commercial,Assurance local commercial — Comparateur Pro,4,P1
+/assurances/multirisque-pro/locaux-professionnels/entrepot,Assurance entrepôt — Comparateur Pro,4,P1
+/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels,Usine et locaux industriels — Comparateur Pro,4,P2
+/assurances/multirisque-pro/locaux-professionnels/bureaux,Assurance bureaux — Comparateur Pro,4,P1
+/assurances/multirisque-pro/locaux-professionnels/pno-professionnel,PNO professionnel — Comparateur Pro,4,P2
+/assurances/construction,Assurance construction — Comparateur Pro,3,P1
+/assurances/construction/decennale,Assurance décennale — Comparateur Pro,4,P1
+/assurances/construction/tous-risques-chantier,Tous risques chantier — Comparateur Pro,4,P2
+/assurances/construction/dommages-ouvrage,Dommages-ouvrage — Comparateur Pro,4,P2
+/assurances/vehicules-pro,Assurance véhicules professionnels — Comparateur Pro,3,P1
+/assurances/vehicules-pro/auto-utilitaire,Auto et utilitaire professionnel — Comparateur Pro,4,P2
+/assurances/vehicules-pro/flotte-automobile,Flotte automobile — Comparateur Pro,4,P2
+/assurances/vehicules-pro/marchandises-transportees,Marchandises transportées — Comparateur Pro,4,P2
+/assurances/cyber,Cyberassurance — Comparateur Pro,3,P1
+/assurances/protection-juridique,Protection juridique professionnelle — Comparateur Pro,3,P1
+/assurances/protection-sociale,Protection sociale — Comparateur Pro,2,P1
+/assurances/sante-prevoyance,Protection sociale individuelle (TNS) — Comparateur Pro,3,P1
+/assurances/sante-prevoyance/loi-madelin,Loi Madelin – protection sociale des TNS — Comparateur Pro,4,P1
+/assurances/sante-prevoyance/sante-independants,Santé des indépendants — Comparateur Pro,4,P2
+/assurances/sante-prevoyance/prevoyance-independants,Prévoyance des indépendants — Comparateur Pro,4,P2
+/assurances/sante-prevoyance/prevoyance-dirigeant,Prévoyance du dirigeant — Comparateur Pro,4,P2
+/assurances/sante-prevoyance/protection-sociale-collective,Protection sociale collective — Comparateur Pro,3,P1
+/assurances/sante-prevoyance/mutuelle-collective,Mutuelle collective — Comparateur Pro,4,P1
+/assurances/sante-prevoyance/prevoyance-collective,Prévoyance collective — Comparateur Pro,4,P2
+/assurances/epargne-retraite,"Épargne, retraite et patrimoine — Comparateur Pro",2,P1
+/assurances/epargne-retraite/retraite-dirigeant,Retraite du dirigeant — Comparateur Pro,3,P2
+/assurances/epargne-retraite/per-individuel,Retraite individuelle (PERin) — Comparateur Pro,3,P1
+/assurances/epargne-retraite/gestion-patrimoine-dirigeants,Patrimoine du dirigeant — Comparateur Pro,3,P1
+/assurances/epargne-retraite/epargne-salariale,Épargne salariale — Comparateur Pro,3,P2
+/assurances/epargne-retraite/retraite-collective,Retraite collective — Comparateur Pro,3,P2
+/metiers,Votre métier : retrouver la bonne page — Comparateur Pro,1,P1
+/metiers/btp,Bâtiment et travaux publics — Comparateur Pro,2,P1
+/metiers/btp/plombier,Plombier-chauffagiste — Comparateur Pro,3,P2
+/metiers/btp/electricien,Électricien — Comparateur Pro,3,P2
+/metiers/btp/macon,Maçon — Comparateur Pro,3,P2
+/metiers/btp/peintre,Peintre — Comparateur Pro,3,P2
+/metiers/commerces,Commerce de proximité — Comparateur Pro,2,P1
+/metiers/commerces/boulangerie,Boulangerie-pâtisserie — Comparateur Pro,3,P2
+/metiers/commerces/commerce-alimentaire,Commerce alimentaire — Comparateur Pro,3,P2
+/metiers/commerce-de-gros,Commerce de gros et distribution B2B — Comparateur Pro,2,P2
+/metiers/hotellerie-restauration,Hôtellerie et restauration — Comparateur Pro,2,P1
+/metiers/hotellerie-restauration/restaurant,Restaurant — Comparateur Pro,3,P2
+/metiers/hotellerie-restauration/hotel,Hôtel — Comparateur Pro,3,P2
+/metiers/artisanat,Artisanat — Comparateur Pro,2,P2
+/metiers/artisanat/coiffure-esthetique,Coiffure et esthétique — Comparateur Pro,3,P2
+/metiers/industrie,Industrie — Comparateur Pro,2,P1
+/metiers/services-conseil,"Services, conseil et numérique — Comparateur Pro",2,P1
+/metiers/services-conseil/consultant,Consultant — Comparateur Pro,3,P1
+/metiers/services-conseil/freelance-informatique,Freelance informatique — Comparateur Pro,3,P2
+/metiers/services-conseil/agence-communication,Agence de communication — Comparateur Pro,3,P2
+/metiers/sante-professions-liberales,Santé et professions libérales — Comparateur Pro,2,P1
+/metiers/sante-professions-liberales/professionnels-sante,Professionnels de santé — Comparateur Pro,3,P2
+/metiers/sante-professions-liberales/droit-chiffre,Professions du droit et du chiffre — Comparateur Pro,3,P2
+/metiers/immobilier,Immobilier — Comparateur Pro,2,P2
+/metiers/immobilier/syndics-gestionnaires,Syndics et gestionnaires immobiliers — Comparateur Pro,3,P2
+/metiers/transport-logistique,Transport et logistique — Comparateur Pro,2,P2
+/metiers/transport-logistique/taxi-vtc,Taxi et VTC — Comparateur Pro,3,P2
+/metiers/associations,Associations — Comparateur Pro,2,P2
+/metiers/agriculture,Agriculture — Comparateur Pro,2,P1
+/metiers/garages-automobile,Garages et professionnels de l’automobile — Comparateur Pro,2,P2
+/metiers/e-commerce,E-commerce — Comparateur Pro,2,P2
+/metiers/franchises,Franchisés — Comparateur Pro,2,P2
+/metiers/nettoyage,Entreprises de nettoyage — Comparateur Pro,2,P2
+/metiers/securite,Entreprises de sécurité — Comparateur Pro,2,P2
+/metiers/formation,Organismes de formation — Comparateur Pro,2,P2
+/entreprises,Votre entreprise : retrouver la bonne page — Comparateur Pro,1,P1
+/entreprises/micro-entrepreneurs,Micro-entrepreneurs et freelances — Comparateur Pro,2,P1
+/entreprises/creation-entreprise,Créateurs d’entreprise — Comparateur Pro,2,P1
+/entreprises/tpe-pme,TPE et PME — Comparateur Pro,2,P1
+/entreprises/eti-grandes-entreprises,ETI et grandes entreprises — Comparateur Pro,2,P2
+/besoins,Votre besoin : retrouver la bonne page — Comparateur Pro,1,P1
+/besoins/changer-assurance-professionnelle,Changer d'assurance pro — Comparateur Pro,2,P1
+/besoins/renouvellement-assurance-professionnelle,Renouveler son assurance pro — Comparateur Pro,2,P1
+/besoins/assurance-apres-resiliation,Assurance après résiliation — Comparateur Pro,2,P2
+/besoins/assurance-multi-etablissements,Assurer plusieurs établissements — Comparateur Pro,2,P2
+/conseils,Conseils et ressources : retrouver la bonne page — Comparateur Pro,1,P1
+/conseils/assurances-obligatoires,Assurances obligatoires — Comparateur Pro,2,P1
+/conseils/prix-assurance-pro,Combien coûte une assurance pro ? — Comparateur Pro,2,P1
+/conseils/rc-pro-ou-multirisque,RC pro ou multirisque ? — Comparateur Pro,2,P1
+/conseils/prevention-risques,Prévention des risques — Comparateur Pro,2,P2
+/conseils/faq,FAQ assurance professionnelle — Comparateur Pro,2,P1
+/conseils/glossaire,Glossaire — Comparateur Pro,2,P2
+/contact,Devis et mise en relation : retrouver la bonne page — Comparateur Pro,1,P1
+/contact/devis,Demander des devis — Comparateur Pro,2,P1
+/contact/rappel,Être rappelé — Comparateur Pro,2,P1
+/contact/diagnostic-assurances,Diagnostic assurance professionnelle en 4 étapes — Comparateur Pro,2,P1
+/assistance,Aide et contact : retrouver la bonne page — Comparateur Pro,1,P2
+/assistance/suivi-demande,Suivre ma demande — Comparateur Pro,2,P2
+/assistance/qui-contacter-sinistre,Déclarer un sinistre — Comparateur Pro,2,P2
+/assistance/attestations-contrats,Attestations et contrats — Comparateur Pro,2,P2
+/assistance/nous-contacter,Nous contacter — Comparateur Pro,2,P1
+/informations,À propos et informations légales : retrouver la bonne page — Comparateur Pro,1,P1
+/informations/qui-sommes-nous,Qui sommes-nous ? — Comparateur Pro,2,P1
+/informations/fonctionnement,Comment fonctionne Comparateur Pro ? — Comparateur Pro,2,P1
+/informations/partenaires-transparence,Partenaires et transparence — Comparateur Pro,2,P1
+/informations/mentions-legales,Mentions légales — Comparateur Pro,2,P1
+/informations/confidentialite,Politique de confidentialité — Comparateur Pro,2,P1
+/informations/cookies,Gestion des cookies — Comparateur Pro,2,P1
+/informations/reclamations,Réclamations et médiation — Comparateur Pro,2,P1
+/informations/accessibilite,Accessibilité — Comparateur Pro,2,P2
