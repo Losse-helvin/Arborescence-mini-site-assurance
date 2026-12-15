@@ -30,12 +30,47 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        page = BY_URL.get(path)
+        if page:
+            target = page_path(page)
+            if target.is_file():
+                self.send_page_file(target)
+            else:
+                self.send_preview_placeholder(page)
+            return
+        # The workbook URLs are exact and have no trailing slash except "/".
+        # Do not let SimpleHTTPRequestHandler redirect a folder URL to a new slug.
         route = path.rstrip("/") or "/"
-        page = BY_URL.get(route)
-        if page and not page_path(page).is_file():
-            self.send_preview_placeholder(page)
+        if path != route and route in BY_URL:
+            self.send_error(404, "URL non présente dans la colonne E")
             return
         super().do_GET()
+
+    def do_HEAD(self):
+        path = urlsplit(self.path).path
+        page = BY_URL.get(path)
+        if page:
+            target = page_path(page)
+            if not target.is_file():
+                self.send_response(404)
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(target.stat().st_size))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+        super().do_HEAD()
+
+    def send_page_file(self, target):
+        payload = target.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(payload)
 
     def send_preview_placeholder(self, page):
         label = page.get(f'l{page["depth"]}') or page.get("l4") or page.get("l3") or page.get("l2") or page.get("l1")

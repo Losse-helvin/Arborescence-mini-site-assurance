@@ -881,10 +881,21 @@
 .mega__root-button[aria-pressed="true"] {
   background: var(--yellow);
 }
-.mega__root-button:focus-visible,
+.mega__root-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
 .mega__close:focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: -4px;
+}
+
+.topbar :where(a, button):focus-visible,
+.site-footer :where(a, button):focus-visible,
+.closing :where(a, button):focus-visible,
+.section--ink :where(a, button):focus-visible,
+.note--ink :where(a, button):focus-visible {
+  outline-color: var(--yellow);
 }
 .mega__col[hidden] {
   display: none;
@@ -970,5 +981,25 @@
   }
   .mega__col {
     padding-block: 18px;
+  }
+}
+
+/* Ajustement anti-débordement du bandeau à 360 px */
+@media (max-width: 380px) {
+  .header__inner {
+    gap: 6px;
+  }
+  .brand img {
+    width: 92px;
+  }
+  .menu-toggle {
+    gap: 7px;
+    padding-inline: 7px;
+  }
+  .menu-toggle__bars {
+    width: 14px;
+  }
+  .header__cta {
+    padding-inline: 7px;
   }
 }
