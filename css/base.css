@@ -1003,3 +1003,49 @@
     padding-inline: 7px;
   }
 }
+
+
+/* Dedicated P1 editorial content */
+.editorial-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-2);
+  list-style: none;
+}
+.editorial-sources li {
+  flex: 1 1 240px;
+  max-width: 52ch;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.editorial-sources a {
+  text-underline-offset: 3px;
+}
+.editorial-case h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.editorial-faq {
+  border-top: var(--rule) solid var(--ink);
+}
+.editorial-faq__item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.editorial-faq h3 {
+  max-width: 70ch;
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.editorial-faq p {
+  max-width: 72ch;
+  margin: 0;
+  line-height: 1.55;
+}
