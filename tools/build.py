@@ -215,6 +215,13 @@ def page_url(pid: str) -> str:
     return BY_ID[pid]["url"]
 
 
+def asset_url(page: dict, path: str) -> str:
+    """Return an asset path that works on a server and from a local file copy."""
+    route = page["url"].strip("/")
+    depth = len(route.split("/")) if route else 0
+    return "../" * depth + path.lstrip("/")
+
+
 def internal_link(pid: str, label: str | None = None, cls: str = "") -> str:
     page = BY_ID[pid]
     text = esc(label if label is not None else page["l4"] or page["l3"] or page["l2"] or page["l1"])
@@ -284,7 +291,7 @@ def topbar() -> str:
     )
 
 
-def header() -> str:
+def header(page: dict) -> str:
     nav = "".join(
         f'<button class="nav-link" type="button" data-menu-trigger data-menu-section="{attr(item["id"])}" aria-expanded="false" aria-controls="mega-menu">{esc(item["label"])}</button>'
         for item in DATA.get("topNav", [])
@@ -293,7 +300,7 @@ def header() -> str:
         '<header class="site-header">'
         '<div class="wrap header__inner">'
         f'<a class="brand" href="{page_url("accueil")}" aria-label="Comparateur Pro — accueil">'
-        '<img src="/img/logo-comparateur-pro.png" alt="Comparateur Pro" width="168" height="36">'
+        f'<img src="{asset_url(page, "/img/logo-comparateur-pro.png")}" alt="Comparateur Pro" width="168" height="36">'
         '<span class="brand__sub">Cahier de comparaison · assurances pro</span>'
         '</a>'
         f'<nav class="primary" aria-label="Navigation principale">{nav}</nav>'
@@ -1099,22 +1106,25 @@ def render_page(page: dict) -> str:
         f'<title>{esc(title)}</title>\n<meta name="description" content="{attr(seo_description(page))}">\n'
         f'<link rel="canonical" href="{attr(canonical)}">\n'
         '<meta name="theme-color" content="#F3EDDF">\n'
-        '<link rel="stylesheet" href="/css/tokens.css">\n<link rel="stylesheet" href="/css/base.css">\n<link rel="stylesheet" href="/css/components.css">\n'
+        f'<link rel="stylesheet" href="{asset_url(page, "/css/tokens.css")}">\n'
+        f'<link rel="stylesheet" href="{asset_url(page, "/css/base.css")}">\n'
+        f'<link rel="stylesheet" href="{asset_url(page, "/css/components.css")}">\n'
         '</head>\n'
         f'<body data-page="{attr(page["id"])}">\n'
         '<a class="skip-link" href="#main">Aller au contenu principal</a>\n'
-        f'{topbar()}\n{header()}\n{mega_menu()}\n'
+        f'{topbar()}\n{header(page)}\n{mega_menu()}\n'
         '<main id="main">\n'
         f'<div class="wrap">{breadcrumb(page)}</div>\n'
         f'{hero(page)}\n{content}\n{closing(page)}\n'
         '</main>\n'
-        f'{footer()}\n'
-        '<script src="/js/data.js" defer></script>\n<script src="/js/app.js" defer></script>\n'
+        f'{footer(page)}\n'
+        f'<script src="{asset_url(page, "/js/data.js")}" defer></script>\n'
+        f'<script src="{asset_url(page, "/js/app.js")}" defer></script>\n'
         '</body>\n</html>\n'
     )
 
 
-def footer() -> str:
+def footer(page: dict) -> str:
     assurance_ids = [item["id"] for item in DATA.get("direct", []) if item["id"] != "contact-diagnostic-assurances"]
     métier_ids = [p["id"] for p in children_of(BY_ID["metiers"])[:4]]
     need_items = DATA.get("shortcuts", [])[:4]
@@ -1135,7 +1145,7 @@ def footer() -> str:
     return (
         '<footer class="site-footer"><div class="wrap footer__grid">'
         '<div class="footer__brand">'
-        f'<a href="{page_url("accueil")}" aria-label="Comparateur Pro — accueil"><img src="/img/logo-comparateur-pro.png" alt="Comparateur Pro" width="150" height="33"></a>'
+        f'<a href="{page_url("accueil")}" aria-label="Comparateur Pro — accueil"><img src="{asset_url(page, "/img/logo-comparateur-pro.png")}" alt="Comparateur Pro" width="150" height="33"></a>'
         '<p class="footer__note"><strong>Mise en relation avec des assureurs partenaires.</strong>Comparateur Pro qualifie la demande ; les propositions et conditions relèvent des partenaires.</p></div>'
         + ''.join(columns) +
         '</div><div class="wrap footer__bottom"><p>Comparateur Pro · cahier de comparaison</p>'
@@ -1196,6 +1206,7 @@ class PageAudit(HTMLParser):
         self.description = []
         self.internal = []
         self.fragments = []
+        self.assets = []
         self.ids = set()
 
     def handle_starttag(self, tag, attrs):
@@ -1210,6 +1221,10 @@ class PageAudit(HTMLParser):
                 self.internal.append(href)
             elif href.startswith("#") and len(href) > 1:
                 self.fragments.append(href[1:])
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.assets.append(attrs.get("href", ""))
+        if tag in ("img", "script") and attrs.get("src"):
+            self.assets.append(attrs["src"])
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical.append(attrs.get("href", ""))
         if tag == "meta" and attrs.get("name") == "description":
@@ -1218,6 +1233,25 @@ class PageAudit(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.title += 1
+
+
+def audit_static_assets(page: dict, audit: PageAudit, errors: list[str]) -> None:
+    base_dir = page_path(page).parent
+    repo_root = ROOT.resolve()
+    for asset in audit.assets:
+        if asset.startswith(("http://", "https://", "data:")):
+            continue
+        if asset.startswith("/"):
+            errors.append(f"Ressource non portable en file:// : {page['url']} -> {asset}")
+            continue
+        local_path = (base_dir / asset.split("?", 1)[0].split("#", 1)[0]).resolve()
+        try:
+            local_path.relative_to(repo_root)
+        except ValueError:
+            errors.append(f"Ressource hors du site : {page['url']} -> {asset}")
+            continue
+        if not local_path.is_file():
+            errors.append(f"Ressource manquante : {page['url']} -> {asset}")
 
 
 def source_urls_and_lps() -> tuple[list[str], list[str]]:
@@ -1247,6 +1281,7 @@ def audit_templates_in_memory() -> list[str]:
             continue
         audit = PageAudit()
         audit.feed(rendered)
+        audit_static_assets(page, audit, errors)
         if (audit.h1, audit.title, len(audit.canonical), len(audit.description)) != (1, 1, 1, 1):
             errors.append(f"H1/title/canonical/description invalides: {page['url']}")
         expected = DATA["site"]["domain"] + page["url"]
@@ -1286,6 +1321,7 @@ def audit_full_build() -> list[str]:
             continue
         audit = PageAudit()
         audit.feed(path.read_text(encoding="utf-8"))
+        audit_static_assets(page, audit, errors)
         expected = DATA["site"]["domain"] + page["url"]
         if (audit.h1, audit.title, len(audit.canonical), len(audit.description)) != (1, 1, 1, 1):
             errors.append(f"Balises SEO/structure incorrectes: {page['url']} (H1={audit.h1}, title={audit.title}, canonical={len(audit.canonical)}, description={len(audit.description)})")
